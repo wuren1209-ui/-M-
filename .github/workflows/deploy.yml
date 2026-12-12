@@ -20,10 +20,8 @@ jobs:
           node-version: 20
       - run: |
           if [ -f "lineage-legacy.zip" ]; then
+            rm -rf src Public public tests
             unzip -o lineage-legacy.zip
-          fi
-          if [ -d "Public" ] && [ ! -d "public" ]; then
-            mv Public public
           fi
       - run: npm install
       - run: npm run test:core
