@@ -19,6 +19,9 @@ jobs:
         with:
           node-version: 20
       - run: |
+          if [ -f "lineage-legacy.zip" ]; then
+            unzip -o lineage-legacy.zip
+          fi
           if [ -d "Public" ] && [ ! -d "public" ]; then
             mv Public public
           fi
